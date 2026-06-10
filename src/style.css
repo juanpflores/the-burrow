@@ -1,0 +1,207 @@
+/* ======================================================
+   The Burrow — Trial of the Last Reviewer
+   Grim dark theme
+   ====================================================== */
+
+:root {
+  --bg: #0a0a0f;
+  --blood: #a31621;
+  --blood-bright: #e0303f;
+  --glitch-green: #39ff5e;
+  --corrupt-green: #1d6b2e;
+  --gold: #d8b25c;
+  --bone: #cfc8b8;
+  --text-dim: #8a8576;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  overflow: hidden;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--bone);
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-wrap {
+  position: relative;
+  line-height: 0;
+}
+
+canvas#game {
+  display: block;
+  image-rendering: pixelated;
+  border: 1px solid #1c1c26;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.9), 0 0 24px rgba(57, 255, 94, 0.04);
+}
+
+/* ---- overlay layer ---- */
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  line-height: 1.4;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#overlay.visible {
+  display: flex;
+}
+
+#overlay.shroud {
+  background: radial-gradient(ellipse at center, rgba(10, 10, 15, 0.78) 0%, rgba(5, 5, 8, 0.94) 100%);
+}
+
+/* ---- title screen ---- */
+
+.title-name {
+  font-size: 64px;
+  letter-spacing: 10px;
+  color: var(--bone);
+  text-shadow: 0 0 30px rgba(57, 255, 94, 0.25), 0 4px 0 #000;
+  animation: fadeDown 1.2s ease-out both;
+}
+
+.title-sub {
+  margin-top: 10px;
+  font-size: 18px;
+  letter-spacing: 6px;
+  color: var(--glitch-green);
+  text-transform: uppercase;
+  opacity: 0.8;
+  animation: fadeIn 1.6s ease-out both;
+}
+
+.title-lore {
+  margin-top: 36px;
+  max-width: 620px;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-dim);
+  animation: fadeIn 2.4s ease-out both;
+}
+
+.title-prompt {
+  margin-top: 44px;
+  font-size: 17px;
+  letter-spacing: 3px;
+  color: var(--bone);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.title-controls {
+  margin-top: 26px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  animation: fadeIn 3s ease-out both;
+}
+
+/* ---- death screen ---- */
+
+.death-banner {
+  font-size: 76px;
+  letter-spacing: 14px;
+  color: var(--blood-bright);
+  text-shadow: 0 0 40px rgba(163, 22, 33, 0.7), 0 0 90px rgba(163, 22, 33, 0.4);
+  animation: deathReveal 2.4s ease-out both;
+}
+
+.death-sub {
+  margin-top: 18px;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-dim);
+  animation: fadeIn 3s ease-out both;
+}
+
+.death-count {
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #6e1820;
+  animation: fadeIn 3.4s ease-out both;
+}
+
+.death-prompt {
+  margin-top: 40px;
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: var(--bone);
+  animation: promptIn 1s ease-out 2.2s both, pulse 1.8s ease-in-out 3.2s infinite;
+}
+
+/* ---- victory screen ---- */
+
+.victory-banner {
+  font-size: 58px;
+  letter-spacing: 8px;
+  color: var(--gold);
+  text-shadow: 0 0 40px rgba(216, 178, 92, 0.55), 0 0 90px rgba(216, 178, 92, 0.25);
+  animation: deathReveal 2.4s ease-out both;
+}
+
+.victory-sub {
+  margin-top: 18px;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text-dim);
+  animation: fadeIn 3s ease-out both;
+}
+
+.victory-prompt {
+  margin-top: 40px;
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: var(--bone);
+  animation: promptIn 1s ease-out 2.2s both, pulse 1.8s ease-in-out 3.2s infinite;
+}
+
+/* ---- animations ---- */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes deathReveal {
+  0% { opacity: 0; transform: scale(1.25); filter: blur(8px); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@keyframes promptIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
